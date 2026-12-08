@@ -55,22 +55,10 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 0 9px;
+            gap: 10px;
+            padding: 0 5px;
             margin-bottom: 39px;
-        }
-
-        .brand-mark {
-            width: 44px;
-            height: 44px;
-            display: grid;
-            place-items: center;
-            border-radius: 14px;
-            color: white;
-            background: linear-gradient(145deg, #286fe0, #164b9e);
-            box-shadow: 0 8px 18px #2563eb30;
-            font-size: 19px;
-            flex-shrink: 0;
+            white-space: nowrap;
         }
 
         .brand-name {
@@ -676,6 +664,23 @@
                 flex-wrap: wrap;
             }
         }
+
+        .brand-mark {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            box-shadow: none;
+            flex-shrink: 0;
+        }
+
+        .brand-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
     </style>
 </head>
 
@@ -686,7 +691,7 @@
 
         <div class="brand">
             <div class="brand-mark">
-                <i class="fas fa-house"></i>
+                <img src="<?= base_url('assets/logo.jpeg') ?>" alt="Logo SIP ASET">
             </div>
 
             <div class="brand-copy">

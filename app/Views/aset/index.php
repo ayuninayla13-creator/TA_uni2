@@ -1,4 +1,3 @@
-
 <?php
 $nama_lembaga = $nama_lembaga ?? 'Admin';
 $keyword = $keyword ?? '';
@@ -61,21 +60,10 @@ $totalAset = count($aset ?? []);
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 0 9px;
+            gap: 10px;
+            padding: 0 5px;
             margin-bottom: 39px;
-        }
-
-        .brand-mark {
-            width: 44px;
-            height: 44px;
-            display: grid;
-            place-items: center;
-            border-radius: 14px;
-            color: white;
-            background: linear-gradient(145deg, #286fe0, #164b9e);
-            box-shadow: 0 8px 18px #2563eb30;
-            font-size: 19px;
+            white-space: nowrap;
         }
 
         .brand-name {
@@ -696,6 +684,61 @@ $totalAset = count($aset ?? []);
                 flex-direction: column;
             }
         }
+
+        /* NOMOR INVENTARIS */
+        .inventory-list {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .inventory-number {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 6px;
+            background: #edf4ff;
+            color: #2866c1;
+            font-size: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+            border: 1px solid #dceaff;
+        }
+
+        .inventory-number {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 6px;
+            background: #edf4ff;
+            color: #2866c1;
+            font-size: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+            border: 1px solid #dceaff;
+            transition: .2s;
+        }
+
+        .inventory-number:hover {
+            background: #dceaff;
+            color: #164b9e;
+        }
+
+        .brand-mark {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            box-shadow: none;
+            flex-shrink: 0;
+        }
+
+        .brand-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
     </style>
 </head>
 
@@ -706,7 +749,7 @@ $totalAset = count($aset ?? []);
 
         <div class="brand">
             <div class="brand-mark">
-                <i class="fas fa-house"></i>
+                <img src="<?= base_url('assets/logo.jpeg') ?>" alt="Logo SIP ASET">
             </div>
 
             <div class="brand-copy">
@@ -879,16 +922,17 @@ $totalAset = count($aset ?? []);
 
                 <table>
 
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>Nama Aset</th>
-                            <th>Kategori</th>
-                            <th>Lembaga</th>
-                            <th>Kondisi</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Aset</th>
+                        <th>Nomor Inventaris</th>
+                        <th>Kategori</th>
+                        <th>Lembaga</th>
+                        <th>Kondisi</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
 
                     <tbody>
 
@@ -912,6 +956,26 @@ $totalAset = count($aset ?? []);
 
                                     <td class="asset-name">
                                         <?= esc($item['nama_aset']) ?>
+                                    </td>
+
+                                    <td>
+                                        <?php if (!empty($item['nomor_inventaris'])) : ?>
+
+                                            <div class="inventory-list">
+                                            <?php foreach ($item['nomor_inventaris'] as $nomor) : ?>
+                                                <a
+                                                    href="<?= site_url('aset/detail/' . $nomor['id_detail']) ?>"
+                                                    class="inventory-number"
+                                                >
+                                                    <?= esc($nomor['no_inventaris']) ?>
+                                                    <i class="fas fa-external-link-alt"></i>
+                                                </a>
+                                            <?php endforeach; ?>
+                                            </div>
+
+                                        <?php else : ?>
+                                            <span style="color: #9ca3af;">-</span>
+                                        <?php endif; ?>
                                     </td>
 
                                     <td>
@@ -968,7 +1032,7 @@ $totalAset = count($aset ?? []);
                         <?php else : ?>
 
                             <tr>
-                                <td colspan="6">
+                                <td colspan="7">
 
                                     <div class="empty-data">
 

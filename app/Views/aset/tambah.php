@@ -690,6 +690,7 @@ $nama_lembaga = $nama_lembaga ?? 'Admin';
                         type="number"
                         name="jumlah"
                         id="jumlah"
+                        class="form-control"
                         min="1"
                         value="<?= old('jumlah', 1) ?>"
                         required

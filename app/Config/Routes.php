@@ -39,6 +39,7 @@ $routes->get('aset', 'Aset::index');
 $routes->get('aset/tambah', 'Aset::tambah');
 $routes->post('aset/simpan', 'Aset::simpan');
 $routes->get('aset/edit/(:num)', 'Aset::edit/$1');
+$routes->get('aset/detail/(:num)', 'Aset::detail/$1');
 $routes->post('aset/update/(:num)', 'Aset::update/$1');
 $routes->post('aset/hapus/(:num)', 'Aset::hapus/$1');
 
