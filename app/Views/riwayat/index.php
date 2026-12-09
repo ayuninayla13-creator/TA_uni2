@@ -55,23 +55,12 @@ $riwayat = $riwayat ?? [];
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 0 9px;
+            gap: 10px;
+            padding: 0 5px;
             margin-bottom: 39px;
+            white-space: nowrap;
         }
-
-        .brand-mark {
-            width: 44px;
-            height: 44px;
-            display: grid;
-            place-items: center;
-            border-radius: 14px;
-            color: white;
-            background: linear-gradient(145deg, #286fe0, #164b9e);
-            box-shadow: 0 8px 18px #2563eb30;
-            font-size: 19px;
-        }
-
+        
         .brand-name {
             font-size: 13px;
             font-weight: 800;
@@ -347,6 +336,54 @@ $riwayat = $riwayat ?? [];
             color: #a1acbb;
         }
 
+                /* PAGINATION */
+                .pagination-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 22px;
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .pagination li a,
+        .pagination li span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 11px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+            color: #64748b;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .pagination li.active span {
+            color: #fff;
+            background: var(--blue);
+            border-color: var(--blue);
+        }
+
+        .pagination li a:hover {
+            color: var(--blue);
+            border-color: var(--blue);
+            background: #f3f7ff;
+        }
+
+        .pagination li.disabled span {
+            opacity: .45;
+        }
+
         /* RESPONSIVE */
         @media (max-width: 1050px) {
             main {
@@ -410,6 +447,23 @@ $riwayat = $riwayat ?? [];
                 display: none;
             }
         }
+
+        .brand-mark {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            box-shadow: none;
+            flex-shrink: 0;
+        }
+
+        .brand-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
     </style>
 </head>
 
@@ -420,7 +474,7 @@ $riwayat = $riwayat ?? [];
 
         <div class="brand">
             <div class="brand-mark">
-                <i class="fas fa-house"></i>
+                <img src="<?= base_url('assets/logo.jpeg') ?>" alt="Logo SIP ASET">
             </div>
 
             <div class="brand-copy">
@@ -611,9 +665,16 @@ $riwayat = $riwayat ?? [];
                 </table>
 
             </div>
-
+            <div class="pagination-wrapper">
+                <?= $pager->links() ?>
+            </div>
         </section>
-
+        
+        <?php if (isset($pager)) : ?>
+                <div class="pagination-wrapper">
+                    <?= $pager->links() ?>
+                </div>
+        <?php endif; ?>
 
         <!-- FOOTER -->
         <div class="footer">
